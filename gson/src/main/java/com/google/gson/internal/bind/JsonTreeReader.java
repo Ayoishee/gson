@@ -122,9 +122,6 @@ public final class JsonTreeReader extends JsonReader {
         && token != JsonToken.END_DOCUMENT;
   }
 
-  // TODO: Suppression is likely redundant once https://github.com/google/error-prone/pull/5895
-  //   is released
-  @SuppressWarnings("ReferenceEquality")
   @Override
   public JsonToken peek() throws IOException {
     if (stackSize == 0) {
@@ -188,6 +185,7 @@ public final class JsonTreeReader extends JsonReader {
     }
   }
 
+  @CanIgnoreReturnValue
   private String nextName(boolean skipName) throws IOException {
     expect(JsonToken.NAME);
     Iterator<?> i = (Iterator<?>) peekStack();
@@ -332,8 +330,7 @@ public final class JsonTreeReader extends JsonReader {
     JsonToken peeked = peek();
     switch (peeked) {
       case NAME:
-        @SuppressWarnings("unused")
-        String unused = nextName(true);
+        nextName(true);
         break;
       case END_ARRAY:
         endArray();
